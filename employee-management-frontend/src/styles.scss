@@ -1,0 +1,62 @@
+// Custom variables
+@use 'variables' as *;
+
+// Bootstrap
+@use 'bootstrap/scss/bootstrap' with (
+  $primary: $primary,
+  $secondary: $secondary,
+  $success: $success, 
+  $info: $info,
+  $warning: $warning,
+  $danger: $danger,
+  $light: $light,
+  $dark: $dark
+);
+
+// Bootstrap Icons
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+// Custom styles
+.main-content {
+  min-height: calc(100vh - 120px);
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba($primary, 0.075);
+}
+
+.badge {
+  font-size: 0.75em;
+  padding: 0.5em 0.75em;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+// Custom utilities
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.rounded-shadow {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+// Responsive table
+@media (max-width: 768px) {
+  .table-responsive table {
+    font-size: 0.875rem;
+  }
+  
+  .btn-group-sm .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.775rem;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+}

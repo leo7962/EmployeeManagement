@@ -1,0 +1,150 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <!-- Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <button class="btn btn-outline-secondary me-2" routerLink="/employees">
+            <i class="bi bi-arrow-left"></i> Back to List
+          </button>
+          <h2 class="d-inline-block mb-0">{{ title }}</h2>
+        </div>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="error" class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle"></i> {{ error }}
+      </div>
+
+      <!-- Employee Form -->
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-person-plus"></i> Employee Information
+          </h5>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+              <!-- Full Name -->
+              <div class="col-md-6 mb-3">
+                <label for="fullName" class="form-label">Full Name *</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  class="form-control"
+                  [class.is-invalid]="isFieldInvalid('fullName')"
+                  formControlName="fullName"
+                  placeholder="Enter full name">
+                <div class="invalid-feedback" *ngIf="isFieldInvalid('fullName')">
+                  {{ getFieldError('fullName') }}
+                </div>
+              </div>
+
+              <!-- Position -->
+              <div class="col-md-6 mb-3">
+                <label for="position" class="form-label">Position *</label>
+                <input
+                  type="text"
+                  id="position"
+                  class="form-control"
+                  [class.is-invalid]="isFieldInvalid('position')"
+                  formControlName="position"
+                  placeholder="Enter job position">
+                <div class="invalid-feedback" *ngIf="isFieldInvalid('position')">
+                  {{ getFieldError('position') }}
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <!-- Hire Date -->
+              <div class="col-md-6 mb-3">
+                <label for="hireDate" class="form-label">Hire Date *</label>
+                <input
+                  type="date"
+                  id="hireDate"
+                  class="form-control"
+                  [class.is-invalid]="isFieldInvalid('hireDate')"
+                  formControlName="hireDate"
+                  [max]="todayDate"
+                  [disabled]="isEditMode">
+                <div class="invalid-feedback" *ngIf="isFieldInvalid('hireDate')">
+                  {{ getFieldError('hireDate') }}
+                </div>
+                <div class="form-text" *ngIf="isEditMode">
+                  Hire date cannot be modified for existing employees.
+                </div>
+              </div>
+
+              <!-- Salary -->
+              <div class="col-md-6 mb-3">
+                <label for="salary" class="form-label">Salary *</label>
+                <div class="input-group">
+                  <span class="input-group-text">$</span>
+                  <input
+                    type="number"
+                    id="salary"
+                    class="form-control"
+                    [class.is-invalid]="isFieldInvalid('salary')"
+                    formControlName="salary"
+                    min="0"
+                    max="1000000"
+                    step="0.01"
+                    placeholder="0.00">
+                </div>
+                <div class="invalid-feedback" *ngIf="isFieldInvalid('salary')">
+                  {{ getFieldError('salary') }}
+                </div>
+                <div class="form-text">Enter annual salary in USD</div>
+              </div>
+            </div>
+
+            <!-- Department -->
+            <div class="mb-4">
+              <label for="department" class="form-label">Department *</label>
+              <select
+                id="department"
+                class="form-select"
+                [class.is-invalid]="isFieldInvalid('department')"
+                formControlName="department">
+                <option value="">Select a department</option>
+                <option *ngFor="let dept of departments" [value]="dept.value">
+                  {{ dept.label }}
+                </option>
+              </select>
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('department')">
+                {{ getFieldError('department') }}
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="d-flex justify-content-between align-items-center">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                routerLink="/employees">
+                Cancel
+              </button>
+              
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="isSubmitting || employeeForm.invalid">
+                <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+                {{ submitButtonText }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Help Text -->
+      <div class="alert alert-info mt-3">
+        <i class="bi bi-info-circle"></i>
+        <strong>Note:</strong> Fields marked with * are required. 
+        {{ isEditMode ? 'Update employee information as needed.' : 'Fill in all required fields to create a new employee record.' }}
+      </div>
+    </div>
+  </div>
+</div>
